@@ -8,6 +8,7 @@ require("dotenv").config();
 
 const routes = require("./routes");
 const { notFound, errorHandler } = require("./middleware/errorHandler");
+const upload = require("./middleware/upload");
 
 const app = express();
 
@@ -30,7 +31,7 @@ const limiter = rateLimit({
 });
 app.use("/api", limiter);
 
-app.use("/uploads", express.static(path.join(__dirname, "../uploads")));
+app.use("/uploads", express.static(upload.uploadDir));
 
 app.get("/", (req, res) => {
   res.json({ success: true, message: "Welcome to the PawNest API." });

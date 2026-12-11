@@ -1,9 +1,19 @@
 const multer = require("multer");
 const path = require("path");
 const fs = require("fs");
+const os = require("os");
 
-const uploadDir = path.join(__dirname, "../../uploads");
-if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
+const localUploadDir = path.join(__dirname, "../../uploads");
+let uploadDir = process.env.VERCEL
+  ? path.join(os.tmpdir(), "pawnest-uploads")
+  : localUploadDir;
+
+try {
+  if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
+} catch {
+  uploadDir = path.join(os.tmpdir(), "pawnest-uploads");
+  if (!fs.existsSync(uploadDir)) fs.mkdirSync(uploadDir, { recursive: true });
+}
 
 const storage = multer.diskStorage({
   destination: (req, file, cb) => cb(null, uploadDir),
@@ -25,5 +35,7 @@ const upload = multer({
   fileFilter,
   limits: { fileSize: 10 * 1024 * 1024 }, // 10MB
 });
+
+upload.uploadDir = uploadDir;
 
 module.exports = upload;
