@@ -11,6 +11,7 @@ const { notFound, errorHandler } = require("./middleware/errorHandler");
 const upload = require("./middleware/upload");
 
 const app = express();
+app.set("trust proxy", 1);
 
 app.use(helmet({ crossOriginResourcePolicy: false }));
 app.use(

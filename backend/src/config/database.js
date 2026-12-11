@@ -1,9 +1,10 @@
 const { Sequelize } = require("sequelize");
+const pg = require("pg");
 const path = require("path");
 require("dotenv").config();
 
 const dialect = (process.env.DB_DIALECT || "postgres").toLowerCase();
-const databaseUrl = process.env.DATABASE_URL;
+const databaseUrl = process.env.DATABASE_URL?.trim();
 
 function shouldUseSsl() {
   const target = `${databaseUrl || ""} ${process.env.DB_HOST || ""}`.toLowerCase();
@@ -13,6 +14,7 @@ function shouldUseSsl() {
 
 const commonPostgresOptions = {
   dialect: "postgres",
+  dialectModule: pg,
   logging: false,
   pool: {
     max: process.env.VERCEL ? 3 : 10,
