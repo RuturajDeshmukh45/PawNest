@@ -1,0 +1,8 @@
+This project uses Vite's built-in dev proxy (see vite.config.js) to forward
+/api and /socket.io requests to the backend at http://localhost:5000, so no
+.env file is required for local development.
+
+If you deploy the frontend and backend to different domains in production,
+update the axios baseURL in src/api/axios.js and the socket.io URL in
+src/lib/socket.js to point at your deployed backend URL instead of relying
+on the relative "/api" paths.
